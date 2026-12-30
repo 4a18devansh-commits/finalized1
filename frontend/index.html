@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TeamPulse</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.08);
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --danger: #e11d48;
+      --danger-hover: #be123c;
+      --ok: #10b981;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-subtle: #18181b;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.08);
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --danger: #f43f5e;
+      --danger-hover: #e11d48;
+      --ok: #34d399;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 18px 40px -16px rgba(0, 0, 0, 0.7);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(800px 420px at 50% -120px, rgba(59, 130, 246, 0.12), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .shell {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+    }
+
+    /* Controls & Buttons */
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .between { justify-content: space-between; }
+
+    button, input, select {
+      font: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 8px 14px;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease, opacity 0.16s ease;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
+    }
+    button:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+    button:active:not(:disabled) { transform: scale(0.985); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px -4px rgba(59, 130, 246, 0.55);
+    }
+    button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+    button.danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: transparent;
+    }
+    button.danger:hover:not(:disabled) { background: var(--danger-hover); }
+
+    button.subtle {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      color: var(--muted);
+      padding: 7px 11px;
+    }
+    button.subtle:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+    }
+
+    /* Surface cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    /* Capture Hero */
+    .capture-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      font-variant-numeric: tabular-nums;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .dot.live {
+      background: var(--danger);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .progress-track {
+      height: 3px;
+      background: var(--surface-subtle);
+      margin: 16px -22px -20px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #38bdf8);
+      transition: width 0.4s linear;
+    }
+
+    /* Admin drawer */
+    #adminPanel {
+      display: none;
+      padding: 16px 20px;
+    }
+    #adminPanel.open { display: block; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    /* Gallery */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .shot {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-subtle);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .shot:hover {
+      transform: translateY(-2px);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+    .shot img {
+      width: 100%;
+      height: 138px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+    .shot .meta {
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .empty {
+      padding: 44px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    /* Lightbox */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(9, 9, 11, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+    }
+    .modal.open { display: flex; }
+    .modal img {
+      max-width: min(1040px, 100%);
+      max-height: 78vh;
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    .modal-caption {
+      color: #d4d4d8;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Toasts */
+    .toasts {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: grid;
+      gap: 8px;
+      z-index: 60;
+    }
+    .toast {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      box-shadow: var(--shadow-md);
+      font-size: 13px;
+      color: var(--text);
+      animation: fadeUp 0.18s ease-out;
+    }
+    .toast.ok { border-left-color: var(--ok); }
+    .toast.error { border-left-color: var(--danger); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>TeamPulse</span>
+      </div>
+      <div class="row">
+        <button id="adminToggleBtn" class="subtle" type="button">Admin</button>
+        <button id="themeBtn" class="subtle" type="button">Light</button>
+      </div>
+    </header>
+
+    <section id="adminPanel" class="card">
+      <div id="adminLoginForm" class="row">
+        <input id="adminUser" placeholder="Username" value="admin" autocomplete="username" />
+        <input id="adminPass" type="password" placeholder="Password" value="admin" autocomplete="current-password" />
+        <button id="loginBtn" class="primary" type="button">Sign in</button>
+      </div>
+      <div id="adminControls" class="row between" style="display:none;">
+        <span id="adminInfo" class="muted"></span>
+        <div class="row">
+          <a href="/api/admin/export.csv" target="_blank"><button type="button">Export CSV</button></a>
+          <button id="logoutBtn" class="subtle" type="button">Sign out</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="capture-bar">
+        <div class="row">
+          <button id="startBtn" class="primary" type="button">Start Capture</button>
+          <button id="stopBtn" class="danger" type="button" disabled>Stop</button>
+          <select id="intervalSelect" aria-label="Capture interval">
+            <option value="15000">15s</option>
+            <option value="30000" selected>30s</option>
+            <option value="60000">60s</option>
+          </select>
+        </div>
+        <div class="status">
+          <span id="statusDot" class="dot"></span>
+          <span id="statusText">Idle</span>
+        </div>
+      </div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div class="row" style="gap:8px;">
+          <span class="section-title">Screenshots</span>
+          <span id="shotCount" class="muted">0</span>
+        </div>
+        <button id="refreshBtn" class="subtle" type="button">Refresh</button>
+      </div>
+      <div id="gallery" class="grid"></div>
+      <div id="emptyState" class="empty">
+        No screenshots yet. Click <strong>Start Capture</strong> and select Entire Screen to begin.
+      </div>
+    </section>
+  </div>
+
+  <div id="lightbox" class="modal" role="dialog" aria-modal="true">
+    <img id="lightboxImg" alt="Screenshot preview" />
+    <div id="lightboxCaption" class="modal-caption"></div>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script>
+    const state = {
+      stream: null,
+      video: null,
+      timerId: null,
+      tickId: null,
+      nextAt: 0,
+      intervalMs: 30000,
+      shots: [],
+      lightboxIdx: -1,
+    };
+    const $ = (id) => document.getElementById(id);
+
+    function toast(msg, kind = "info") {
+      const el = document.createElement("div");
+      el.className = `toast ${kind}`;
+      el.textContent = msg;
+      $("toasts").appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    const savedTheme = localStorage.getItem("tp_theme") || "dark";
+    document.documentElement.dataset.theme = savedTheme;
+    $("themeBtn").textContent = savedTheme === "dark" ? "Light" : "Dark";
+    $("themeBtn").onclick = () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("tp_theme", next);
+      $("themeBtn").textContent = next === "dark" ? "Light" : "Dark";
+    };
+
+    const fmtBytes = (b) => {
+      const kb = (b || 0) / 1024;
+      return kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${Math.round(kb)} KB`;
+    };
+
+    function setRunning(active, text) {
+      $("startBtn").disabled = active;
+      $("stopBtn").disabled = !active;
+      $("statusText").textContent = text;
+      $("statusDot").className = active ? "dot live" : "dot";
+      if (!active) $("progressFill").style.width = "0%";
+    }
+
+    async function captureAndUpload() {
+      if (!state.stream) return;
+      if (!state.video) {
+        state.video = document.createElement("video");
+        state.video.srcObject = state.stream;
+        state.video.muted = true;
+        await state.video.play().catch(() => {});
+      }
+      if (!state.video.videoWidth || !state.video.videoHeight) return;
+
+      const scale = Math.min(1, 1280 / state.video.videoWidth);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(state.video.videoWidth * scale);
+      canvas.height = Math.round(state.video.videoHeight * scale);
+      canvas.getContext("2d").drawImage(state.video, 0, 0, canvas.width, canvas.height);
+
+      const blob = await new Promise((r) => canvas.toBlob(r, "image/webp", 0.72))
+        || await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.75));
+      if (!blob) return;
+
+      const fd = new FormData();
+      fd.append("screenshot", blob, `shot_${Date.now()}.webp`);
+      fd.append("timezone", Intl.DateTimeFormat().resolvedOptions().timeZone);
+
+      try {
+        const resp = await fetch("/api/screenshots", { method: "POST", body: fd });
+        if (!resp.ok) throw new Error(`Upload failed (${resp.status})`);
+        toast("Screenshot saved", "ok");
+        await loadGallery();
+      } catch (err) {
+        toast(err.message || "Upload failed", "error");
+      }
+    }
+
+    function scheduleNext() {
+      clearTimeout(state.timerId);
+      state.intervalMs = Number($("intervalSelect").value);
+      state.nextAt = Date.now() + state.intervalMs;
+      state.timerId = setTimeout(async () => {
+        await captureAndUpload();
+        if (state.stream) scheduleNext();
+      }, state.intervalMs);
+    }
+
+    function startTicker() {
+      clearInterval(state.tickId);
+      state.tickId = setInterval(() => {
+        if (!state.stream) return;
+        const remainMs = Math.max(0, state.nextAt - Date.now());
+        const remainSec = Math.ceil(remainMs / 1000);
+        const pct = Math.max(0, Math.min(100, (1 - remainMs / state.intervalMs) * 100));
+        $("progressFill").style.width = `${pct}%`;
+        $("statusText").textContent = `Recording • next in ${remainSec}s`;
+      }, 250);
+    }
+
+    async function startCapture() {
+      try {
+        $("startBtn").disabled = true;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+          toast("Live screen capture isn't supported on this browser/device. Gallery & admin still work.", "error");
+          setRunning(false, "View-only device");
+          return;
+        }
+        let stream;
+        try {
+          stream = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: "monitor" }, audio: false });
+        } catch {
+          stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+        }
+        state.stream = stream;
+        const track = stream.getVideoTracks()[0];
+        track.addEventListener("ended", () => {
+          if (state.stream === stream && track.readyState === "ended") {
+            stopCapture("Stopped");
+            toast("Screen share ended", "info");
+          }
+        });
+        setRunning(true, "Recording");
+        await captureAndUpload();
+        scheduleNext();
+        startTicker();
+      } catch {
+        setRunning(false, "Idle");
+      }
+    }
+
+    function stopCapture(label = "Idle") {
+      clearTimeout(state.timerId);
+      clearInterval(state.tickId);
+      state.stream?.getTracks().forEach((t) => t.stop());
+      state.stream = null;
+      state.video = null;
+      setRunning(false, label);
+    }
+
+    async function loadGallery() {
+      const resp = await fetch("/api/screenshots").catch(() => null);
+      if (!resp || !resp.ok) return;
+      const data = await resp.json();
+      state.shots = data.items || [];
+      $("gallery").innerHTML = state.shots.map((s, i) =>
+        `<div class="shot">
+          <img src="${s.url}" alt="Screenshot" loading="lazy" data-idx="${i}" />
+          <div class="meta"><span>${(s.created_at || "").slice(11, 19)}</span><span>${fmtBytes(s.size_bytes)}</span></div>
+        </div>`
+      ).join("");
+      $("shotCount").textContent = String(state.shots.length);
+      $("emptyState").style.display = state.shots.length ? "none" : "block";
+    }
+
+    function showLightbox(idx) {
+      if (!state.shots.length) return;
+      state.lightboxIdx = (idx + state.shots.length) % state.shots.length;
+      const shot = state.shots[state.lightboxIdx];
+      $("lightboxImg").src = shot.url;
+      $("lightboxCaption").textContent = `${state.lightboxIdx + 1} / ${state.shots.length} • ${(shot.created_at || "").slice(0, 19).replace("T", " ")} • ${fmtBytes(shot.size_bytes)}  (← / → to browse, Esc to close)`;
+      $("lightbox").classList.add("open");
+    }
+
+    $("gallery").onclick = (e) => {
+      const img = e.target.closest("img[data-idx]");
+      if (!img) return;
+      showLightbox(Number(img.dataset.idx));
+    };
+    $("lightbox").onclick = (e) => {
+      if (e.target === $("lightbox")) $("lightbox").classList.remove("open");
+    };
+    document.addEventListener("keydown", (e) => {
+      if (!$("lightbox").classList.contains("open")) return;
+      if (e.key === "Escape") $("lightbox").classList.remove("open");
+      if (e.key === "ArrowRight") showLightbox(state.lightboxIdx + 1);
+      if (e.key === "ArrowLeft") showLightbox(state.lightboxIdx - 1);
+    });
+
+    async function refreshAdmin() {
+      const me = await (await fetch("/api/admin/me")).json();
+      if (me.is_admin) {
+        $("adminLoginForm").style.display = "none";
+        $("adminControls").style.display = "flex";
+        const k = await (await fetch("/api/admin/kpis")).json();
+        $("adminInfo").textContent = `${k.total_screenshots} screenshots • ${fmtBytes(k.storage_bytes)}`;
+      } else {
+        $("adminLoginForm").style.display = "flex";
+        $("adminControls").style.display = "none";
+      }
+    }
+
+    $("adminToggleBtn").onclick = () => {
+      const open = $("adminPanel").classList.toggle("open");
+      if (open) refreshAdmin();
+    };
+    $("loginBtn").onclick = async () => {
+      const resp = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: $("adminUser").value, password: $("adminPass").value }),
+      });
+      if (resp.ok) {
+        toast("Signed in as admin", "ok");
+        refreshAdmin();
+      } else {
+        toast("Invalid credentials", "error");
+      }
+    };
+    $("logoutBtn").onclick = async () => {
+      await fetch("/api/admin/logout", { method: "POST" });
+      toast("Signed out", "info");
+      refreshAdmin();
+    };
+    $("startBtn").onclick = startCapture;
+    $("stopBtn").onclick = () => stopCapture("Idle");
+    $("refreshBtn").onclick = loadGallery;
+
+    loadGallery();
+  </script>
+</body>
+</html>
